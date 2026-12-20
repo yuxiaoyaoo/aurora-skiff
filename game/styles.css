@@ -1,0 +1,78 @@
+/* Aurora Skiff page shell: the canvas is the game; this only frames it. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #04070f;
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #0b1e33 0%, #04070f 62%);
+}
+#game {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(140, 220, 255, 0.14);
+  touch-action: none;
+  cursor: crosshair;
+}
+#fallback { display: none; color: #cfe8ff; }
+#touch-ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+body.touch #touch-ui { display: block; }
+#stick {
+  position: absolute;
+  left: 4vmin;
+  bottom: 5vmin;
+  width: 17vmin;
+  height: 17vmin;
+  border-radius: 50%;
+  border: 2px solid rgba(170, 230, 255, 0.45);
+  background: rgba(10, 30, 50, 0.32);
+  pointer-events: auto;
+  touch-action: none;
+}
+#stick-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7vmin;
+  height: 7vmin;
+  margin: -3.5vmin 0 0 -3.5vmin;
+  border-radius: 50%;
+  background: rgba(190, 240, 255, 0.75);
+  box-shadow: 0 0 18px rgba(110, 255, 205, 0.55);
+}
+#touch-buttons {
+  position: absolute;
+  right: 4vmin;
+  bottom: 5vmin;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6vmin;
+  pointer-events: auto;
+}
+#touch-buttons button {
+  font: 700 2.2vmin/1 "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  color: #e8fbff;
+  background: rgba(12, 42, 66, 0.62);
+  border: 2px solid rgba(170, 230, 255, 0.5);
+  border-radius: 999px;
+  padding: 1.8vmin 3vmin;
+  touch-action: none;
+}
+#touch-buttons button:active { background: rgba(46, 140, 120, 0.75); }

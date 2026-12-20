@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Aurora Skiff — Polar Night Mail Run</title>
+<meta name="description" content="Fly a little floatplane down an aurora-lit ice fjord: thread the beacon gates, drop supplies to the ice camp, and land on the frozen runway.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Aurora Skiff flight game canvas"></canvas>
+  <div id="touch-ui" aria-hidden="true">
+    <div id="stick"><div id="stick-knob"></div></div>
+    <div id="touch-buttons">
+      <button id="btn-throttle-up" type="button">THR +</button>
+      <button id="btn-drop" type="button">DROP</button>
+      <button id="btn-throttle-down" type="button">THR −</button>
+    </div>
+  </div>
+  <p id="fallback">Aurora Skiff needs JavaScript and a canvas to fly.</p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
